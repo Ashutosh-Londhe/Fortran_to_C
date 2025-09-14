@@ -1,0 +1,27 @@
+# Makefile (link with g++)
+
+FC     = gfortran
+CXX    = g++
+CXXFLAGS = -O2 -Wall
+FFLAGS   = -O2 -Wall
+
+# Ask gfortran for runtime libraries
+FORTRAN_LIBS = -lgfortran -lgcc -lgcc_s -lm
+
+OBJS = main.o fortran_main.o
+TARGET = myprog
+
+all: $(TARGET)
+
+main.o: main.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+fortran_main.o: fortran_main.F90
+	$(FC) $(FFLAGS) -c $< -o $@
+
+$(TARGET): $(OBJS)
+	$(CXX) $(OBJS) $(FORTRAN_LIBS) -o $@
+
+clean:
+	rm -f $(OBJS) $(TARGET)
+
